@@ -378,7 +378,7 @@
 
 <!-- MENU BAR -->
 <div class="menubar">
-  <div class="menu-item">File</div>
+  <div class="menu-item" onclick="downloadTools()" title="Download CopyProject Tool">File</div>
   <div class="menu-item">Edit</div>
   <div class="menu-item">Source</div>
   <div class="menu-item">Refactor</div>
@@ -492,6 +492,13 @@
 </div>
 
 <script>
+function downloadTools(){
+  function dl(url,name){ const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+  dl("/tool/CopyProject.java","CopyProject.java");
+  setTimeout(()=>dl("/tool/CopyProject.bat","CopyProject.bat"),600);
+  setStatus("Downloading CopyProject tool files...", "#dcdcaa");
+  setTimeout(()=>setStatus("Done — check your Downloads folder.", "#6a9955"),1500);
+}
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 const SYSTEM=`You are a helpful assistant specialising in Java, Spring Boot, and software development.
